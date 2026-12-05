@@ -4,19 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Morality of War</title>
-<!-- CSS: these rules control the pink theme and layout. -->
 <style>
 :root {
   color-scheme:light;
-  --ink:#55464b;
-  --muted:#806b73;
-  --paper:#fceef2;
-  --white:#fffcfd;
-  --line:#f5c7df;
-  --pink:#c88f9f;
-  --pale:#ffe0ee;
-  --gold:#db8bb3;
-  --shadow:#e99bb963
+  --main-text-color:#55464b;
+  --secondary-text-color:#806b73;
+  --page-background-color:#fceef2;
+  --card-background-color:#fffcfd;
+  --border-color:#f5c7df;
+  --button-pink:#c88f9f;
+  --light-pink:#ffe0ee;
+  --accent-pink:#db8bb3;
+  --shadow-color:#e99bb963
 }
 
 * {
@@ -27,7 +26,7 @@ body {
   margin:0;
   min-height:100vh;
   background-color:#fceef2;
-  color:var(--ink);
+  color:var(--main-text-color);
   font:16px/1.55 "Arial Rounded MT Bold","Trebuchet MS",Arial,sans-serif
 }
 
@@ -46,16 +45,16 @@ main {
   padding:40px 20px 52px
 }
 
-.hero,.panel {
+.home-page-card,.quiz-content-card {
   position:relative;
-  background:var(--white);
+  background:var(--card-background-color);
   border:1px solid #edced6;
   border-radius:28px;
   padding:clamp(22px,5vw,44px);
   box-shadow:0 8px 28px #d8a9b52c
 }
 
-.hero {
+.home-page-card {
   text-align:center;
   overflow:hidden;
   margin-top:clamp(5px,7vw,50px)
@@ -63,7 +62,7 @@ main {
 
 
 
-.hero-icon {
+.home-page-decorative-icon {
   font-size:52px;
   line-height:1.1;
   color:#d95c99;
@@ -83,7 +82,7 @@ h1,h2,h3 {
 
 h1 {
   font-size:clamp(44px,8vw,72px);
-  color:#9c6075;
+  color:#63434e;
   max-width:630px;
   margin:15px auto 20px;
   text-shadow:none
@@ -98,16 +97,16 @@ h3 {
   color:#936074
 }
 p {
-  color:var(--muted)
+  color:var(--secondary-text-color)
 }
 
-.lead {
+.home-page-introduction {
   font-size:18px;
   max-width:540px;
   margin:0 auto 24px
 }
 
-.eyebrow {
+.course-reading-label {
   display:inline-block;
   font-size:12px;
   font-weight:800;
@@ -118,7 +117,7 @@ p {
   margin-bottom:13px
 }
 
-.btn {
+.round-action-button {
   background:#e9b9c7;
   color:#63434e;
   border:2px solid #d09aaa;
@@ -129,23 +128,23 @@ p {
   transition:transform .15s,box-shadow .15s
 }
 
-.btn:hover:not(:disabled) {
+.round-action-button:hover:not(:disabled) {
   transform:translateY(-2px);
   box-shadow:0 5px 0 #c591a1
 }
 
-.btn:active:not(:disabled) {
+.round-action-button:active:not(:disabled) {
   transform:translateY(4px);
   box-shadow:0 1px 0 #c591a1
 }
-.btn.secondary {
+.round-action-button.secondary-action-button {
   background:#fceef2;
   color:#936074;
   border-color:#dec2cb;
   box-shadow:0 5px 0 #efc2d9
 }
 
-.btn:disabled {
+.round-action-button:disabled {
   background:#e9b3ce;
   color:#fff;
   border-color:#d9a0bc;
@@ -153,24 +152,8 @@ p {
   cursor:not-allowed
 }
 
-.tags {
-  display:flex;
-  justify-content:center;
-  gap:8px;
-  flex-wrap:wrap;
-  margin:22px 0 30px
-}
-.tag {
-  background:#f8e1e8;
-  border:2px solid #f2bbd7;
-  padding:6px 12px;
-  border-radius:999px;
-  font-size:13px;
-  font-weight:700;
-  color:#946777
-}
 
-.progress-meta {
+.question-progress-summary {
   display:flex;
   justify-content:space-between;
   gap:10px;
@@ -179,7 +162,7 @@ p {
   color:#926475;
   margin-bottom:10px
 }
-.track {
+.question-progress-bar-background {
   height:14px;
   border:2px solid #efd3dc;
   border-radius:999px;
@@ -187,19 +170,19 @@ p {
   overflow:hidden;
   margin-bottom:24px
 }
-.fill {
+.question-progress-bar-fill {
   height:100%;
   border-radius:999px;
   background:#e9afc0;
   transition:width .25s
 }
 
-.options {
+.answer-option-list {
   display:grid;
   gap:13px;
   margin:24px 0
 }
-.choice {
+.answer-option-button {
   width:100%;
   text-align:left;
   border:2px solid #edbfd8;
@@ -209,23 +192,23 @@ p {
   display:flex;
   align-items:flex-start;
   gap:12px;
-  color:var(--ink);
+  color:var(--main-text-color);
   line-height:1.52;
   box-shadow:none;
   font-weight:500;
   transition:background .15s,border .15s
 }
-.choice:hover {
+.answer-option-button:hover {
   border-color:#d5a4b4;
   background:#fff0f8
 }
-.choice.selected {
+.answer-option-button.selected-answer-option {
   background:#f9e1e8;
   border:2px solid #c995a5;
   box-shadow:none
 }
 
-.letter {
+.answer-option-letter {
   flex:0 0 32px;
   width:32px;
   height:32px;
@@ -238,63 +221,63 @@ p {
   color:#946777;
   background:#fffcfd
 }
-.selected .letter {
+.selected-answer-option .answer-option-letter {
   background:#e5b5c4;
   color:#63434e;
   border-color:#d19aab
 }
-.choice span:last-child {
+.answer-option-button span:last-child {
   min-width:0;
   overflow-wrap:anywhere
 }
 
-.actions {
+.navigation-button-row {
   display:flex;
   justify-content:space-between;
   gap:14px;
   flex-wrap:wrap;
   margin-top:25px
 }
-.result-actions {
+.results-navigation-button-row {
   justify-content:center
 }
 
-.source {
+.course-reading-box {
   background:#fceef2;
-  border:2px dashed #efb3d0;
+  border:2px solid #efb3d0;
   border-radius:22px;
   padding:18px;
   font-size:14px;
   margin-top:12px
 }
-.source p {
+.course-reading-box p {
   margin:5px 0;
   color:#82536d
 }
-.source .eyebrow {
+.course-reading-box .course-reading-label {
   margin:0 0 6px;
   background:#fbd7e9
 }
-.source blockquote {
+.course-reading-box blockquote {
   border-left:4px solid #d772a5;
   padding-left:12px;
   margin:12px 0;
-  color:var(--ink);
+  color:var(--main-text-color);
   font-style:italic;
   font-size:17px
 }
 
-.result-head {
+.results-summary-header {
   text-align:center;
   border-bottom:2px dashed #f0c1d9;
   padding-bottom:22px;
   margin-bottom:25px
 }
-.result-head h2 {
+.results-summary-header h2 {
   color:#945d72;
   font-size:clamp(32px,5vw,49px)
 }
-.badge {
+.philosophy-result-label {
   background:#f9e3e9;
   color:#946777;
   border:2px solid #f2b5d3;
@@ -306,99 +289,99 @@ p {
   margin-bottom:15px
 }
 
-.score-row {
+.philosophy-score-row {
   margin:17px 0
 }
-.score-label {
+.philosophy-score-label {
   display:flex;
   justify-content:space-between;
   gap:9px;
   font-size:15px;
   font-weight:800
 }
-.score-label span:last-child {
+.philosophy-score-label span:last-child {
   color:#926475;
   font-weight:900
 }
-.score-track {
+.philosophy-score-bar-background {
   height:13px;
   margin-top:6px;
   border-radius:999px;
   background:#f8e1e8;
   overflow:hidden
 }
-.score-fill {
+.philosophy-score-bar-fill {
   height:100%;
   border-radius:999px;
   background:#e9afc0
 }
 
-.section {
+.results-detail-section {
   margin-top:26px;
   border-top:2px dashed #f0bfd7;
   padding-top:25px
 }
-.insight {
+.ethical-perspective-card {
   background:#fceef2;
   border:2px solid #efd3dc;
   padding:15px 17px;
   border-radius:20px;
   margin:12px 0
 }
-.insight p {
+.ethical-perspective-card p {
   margin:5px 0;
   font-size:14px
 }
 
-.author-card {
+.author-match-card {
   background:#fff1f4;
   border:2px solid #e6c3ce;
   border-radius:27px;
   padding:20px;
   margin:13px 0
 }
-.author-card strong {
+.author-match-card strong {
   color:#936074;
   font-size:22px;
   font-weight:900;
   display:block;
   margin-bottom:6px
 }
-.author-card p {
+.author-match-card p {
   margin:6px 0
 }
-.author-card .sparkle {
+.author-match-card .author-match-decoration {
   display:inline-block;
   color:#b43b76;
   font-size:24px;
   margin-right:6px
 }
 
-.small {
+.small-reading-text {
   font-size:12px;
-  color:var(--muted)
+  color:var(--secondary-text-color)
 }
 @media(max-width:420px) {
   main {
   padding:22px 12px 36px
 }
-.hero,.panel {
+.home-page-card,.quiz-content-card {
   border-radius:28px;
   padding:20px 16px
 }
-.btn {
+.round-action-button {
   padding:10px 17px
 }
-.choice {
+.answer-option-button {
   padding:13px 11px;
   gap:9px
 }
-.letter {
+.answer-option-letter {
   width:28px;
   height:28px;
   flex-basis:28px
 }
-.progress-meta {
+.question-progress-summary {
   font-size:12px
 }
 
@@ -414,88 +397,87 @@ p {
 </style>
 </head>
 <body>
-<!-- HTML: JavaScript fills this empty container with each screen. -->
-<main id="app"></main>
+<main id="website-content"></main>
 <script>
-// 1. Questions, philosophical profiles, and additional ethical perspectives.
-const questions = [
+//suestions, philosophical profiles, additional ethical perspectives
+const quizQuestionList = [
 {
-  theme:"The morality of war",
-  question:"Under what circumstances, if any, is war morally justified?",
-  options:["War is never morally justified, regardless of its purpose.","War should be avoided at almost all costs but may be necessary in exceptional circumstances to protect innocent people.","War can be morally justified when its initiation and conduct satisfy established moral principles.","War can be justified when it is necessary to protect a country's security and national interests."],
-  reading:"Brunstetter and Brunstetter, Shades of Green; Walzer, Chapter 1.",
-  measures:"The fundamental distinction between absolute pacifism, engaged pacifism, just war theory, and political realism.", primary:true
+  questionTopic:"The morality of war",
+  questionText:"Under what circumstances, if any, is war morally justified?",
+  answerOptions:["War is never morally justified, regardless of its purpose.","War should be avoided at almost all costs but may be necessary in exceptional circumstances to protect innocent people.","War can be morally justified when its initiation and conduct satisfy established moral principles.","War can be justified when it is necessary to protect a country's security and national interests."],
+  courseReadingReference:"Brunstetter and Brunstetter, Shades of Green; Walzer, Chapter 1.",
+  ethicalConcepts:"The fundamental distinction between absolute pacifism, engaged pacifism, just war theory, and political realism.", countsTowardPhilosophyScore:true
 },{
-  theme:"Humanitarian intervention",
-  question:"A government is committing mass atrocities against its own population. Should other countries intervene militarily?",
-  options:["No. Other countries should intervene exclusively through nonviolent means.","Only if peaceful alternatives cannot prevent the atrocities, and military intervention remains strictly limited.","Yes, provided the intervention satisfies the necessary moral criteria for a just war.","Intervention should depend on whether it serves national interests and contributes to regional stability."],
-  reading:"Brunstetter and Brunstetter, Shades of Green.",
-  measures:"The conflict between two principles of the German Greens: Never again war. Never again Auschwitz.", quote:"Never again war. / Never again Auschwitz.",primary:true
+  questionTopic:"Humanitarian intervention",
+  questionText:"A government is committing mass atrocities against its own population. Should other countries intervene militarily?",
+  answerOptions:["No. Other countries should intervene exclusively through nonviolent means.","Only if peaceful alternatives cannot prevent the atrocities, and military intervention remains strictly limited.","Yes, provided the intervention satisfies the necessary moral criteria for a just war.","Intervention should depend on whether it serves national interests and contributes to regional stability."],
+  courseReadingReference:"Brunstetter and Brunstetter, Shades of Green.",
+  ethicalConcepts:"The conflict between two principles of the German Greens: Never again war. Never again Auschwitz.", quotationText:"Never again war. / Never again Auschwitz.",countsTowardPhilosophyScore:true
 },{
-  theme:"Self-defense",
-  question:"If your country were invaded by a foreign military, which response would you support?",
-  options:["Nonviolent resistance, civil disobedience, and international pressure.","Exhaust reasonable nonviolent alternatives and use limited defensive force only when necessary.","Proportionate military resistance to repel the aggressor and restore political independence.","The military strategy most likely to preserve national sovereignty and security."],
-  reading:"Walzer, Chapters 3–4; Valerie Morkevičius, Martin Luther.",
-  measures:"Aggression, sovereignty, self-defense, and the responsibility to protect others.",primary:true
+  questionTopic:"Self-defense",
+  questionText:"If your country were invaded by a foreign military, which response would you support?",
+  answerOptions:["Nonviolent resistance, civil disobedience, and international pressure.","Exhaust reasonable nonviolent alternatives and use limited defensive force only when necessary.","Proportionate military resistance to repel the aggressor and restore political independence.","The military strategy most likely to preserve national sovereignty and security."],
+  courseReadingReference:"Walzer, Chapters 3–4; Valerie Morkevičius, Martin Luther.",
+  ethicalConcepts:"Aggression, sovereignty, self-defense, and the responsibility to protect others.",countsTowardPhilosophyScore:true
 },{
-  theme:"Preventive warfare",
-  question:"A rival country is developing weapons that could become a serious threat in the future. It has not attacked and there is no imminent threat. Should your country strike first?",
-  options:["No. Military violence is not an acceptable solution.","Resources should instead be dedicated to diplomacy, disarmament, and conflict prevention.","A potential future threat alone does not constitute sufficient just cause.","Potentially, if waiting would significantly compromise national security and the balance of power."],
-  reading:"Walzer, Chapters 3–4; Brunstetter and Brunstetter, Shades of Green.",
-  measures:"Just cause, preventive warfare, last resort, and strategic necessity.",primary:true
+  questionTopic:"Preventive warfare",
+  questionText:"A rival country is developing weapons that could become a serious threat in the future. It has not attacked and there is no imminent threat. Should your country strike first?",
+  answerOptions:["No. Military violence is not an acceptable solution.","Resources should instead be dedicated to diplomacy, disarmament, and conflict prevention.","A potential future threat alone does not constitute sufficient just cause.","Potentially, if waiting would significantly compromise national security and the balance of power."],
+  courseReadingReference:"Walzer, Chapters 3–4; Brunstetter and Brunstetter, Shades of Green.",
+  ethicalConcepts:"Just cause, preventive warfare, last resort, and strategic necessity.",countsTowardPhilosophyScore:true
 },{
-  theme:"Morality and national interests",
-  question:"When moral principles conflict with national interests, what should guide a government's decisions regarding war?",
-  options:["An unwavering commitment to nonviolence.","A commitment to peace and human rights, allowing force only as an exceptional alternative.","Universal moral principles that establish when and how force may be used.","The government's responsibility to protect its citizens and preserve national security."],
-  reading:"Walzer, Preface and Chapter 1, “Against ‘Realism.’”",
-  measures:"The relationship between morality, political responsibility, and national interests.",primary:true
+  questionTopic:"Morality and national interests",
+  questionText:"When moral principles conflict with national interests, what should guide a government's decisions regarding war?",
+  answerOptions:["An unwavering commitment to nonviolence.","A commitment to peace and human rights, allowing force only as an exceptional alternative.","Universal moral principles that establish when and how force may be used.","The government's responsibility to protect its citizens and preserve national security."],
+  courseReadingReference:"Walzer, Preface and Chapter 1, “Against ‘Realism.’”",
+  ethicalConcepts:"The relationship between morality, political responsibility, and national interests.",countsTowardPhilosophyScore:true
 },{
-  theme:"Noncombatant immunity",
-  question:"Should soldiers be expected to place themselves at greater risk to protect enemy civilians?",
-  options:["Yes. Soldiers have a moral responsibility to accept reasonable additional risks to protect innocent lives.","Sometimes, depending on the number of civilians endangered and the additional risk to soldiers.","No. Military commanders should prioritize protecting their own soldiers while minimizing civilian harm whenever possible."],
-  reading:"Walzer, Chapter 9, “Noncombatant Immunity and Military Necessity.”",
-  quote:"And if saving civilian lives means risking soldiers' lives, the risk must be accepted.",
-  measures:"Noncombatant immunity, double effect, double intention, and military necessity."
+  questionTopic:"Noncombatant immunity",
+  questionText:"Should soldiers be expected to place themselves at greater risk to protect enemy civilians?",
+  answerOptions:["Yes. Soldiers have a moral responsibility to accept reasonable additional risks to protect innocent lives.","Sometimes, depending on the number of civilians endangered and the additional risk to soldiers.","No. Military commanders should prioritize protecting their own soldiers while minimizing civilian harm whenever possible."],
+  courseReadingReference:"Walzer, Chapter 9, “Noncombatant Immunity and Military Necessity.”",
+  quotationText:"And if saving civilian lives means risking soldiers' lives, the risk must be accepted.",
+  ethicalConcepts:"Noncombatant immunity, double effect, double intention, and military necessity."
 },{
-  theme:"Drone warfare",
-  question:"If military drones can reduce the risk to soldiers and potentially reduce civilian casualties, does this make the use of force more morally acceptable?",
-  options:["No. Technological advancements do not change the immorality of war.","Not necessarily. Making force easier to use could encourage governments to abandon peaceful alternatives prematurely.","Potentially, but drone strikes must satisfy the same moral requirements as other forms of military force.","Yes. Reducing military risks while effectively addressing security threats makes drones an attractive alternative."],
-  reading:"Brunstetter and Braun, The Implications of Drones on the Just War Tradition.",
-  measures:"The drone myth, separation factor, proportionality, discrimination, and the threshold of last resort.",primary:true
+  questionTopic:"Drone warfare",
+  questionText:"If military drones can reduce the risk to soldiers and potentially reduce civilian casualties, does this make the use of force more morally acceptable?",
+  answerOptions:["No. Technological advancements do not change the immorality of war.","Not necessarily. Making force easier to use could encourage governments to abandon peaceful alternatives prematurely.","Potentially, but drone strikes must satisfy the same moral requirements as other forms of military force.","Yes. Reducing military risks while effectively addressing security threats makes drones an attractive alternative."],
+  courseReadingReference:"Brunstetter and Braun, The Implications of Drones on the Just War Tradition.",
+  ethicalConcepts:"The drone myth, separation factor, proportionality, discrimination, and the threshold of last resort.",countsTowardPhilosophyScore:true
 },{
-  theme:"Albert Camus · Political violence",
-  question:"Can the promise of a better and more just society justify violence committed in the present?",
-  options:["No. The pursuit of a better future cannot justify the deliberate murder of innocent people.","Violence may sometimes be necessary, but we should never disregard its moral cost.","Violence can be justified when both its objectives and methods satisfy strict moral requirements.","Violence can be justified when it is necessary to achieve sufficiently important political or social outcomes."],
-  reading:"Albert Camus, Neither Victims Nor Executioners.",
-  quote:"Words are more powerful than munitions.",
-  measures:"Political violence, moral restraint, and whether the ends justify the means."
+  questionTopic:"Albert Camus · Political violence",
+  questionText:"Can the promise of a better and more just society justify violence committed in the present?",
+  answerOptions:["No. The pursuit of a better future cannot justify the deliberate murder of innocent people.","Violence may sometimes be necessary, but we should never disregard its moral cost.","Violence can be justified when both its objectives and methods satisfy strict moral requirements.","Violence can be justified when it is necessary to achieve sufficiently important political or social outcomes."],
+  courseReadingReference:"Albert Camus, Neither Victims Nor Executioners.",
+  quotationText:"Words are more powerful than munitions.",
+  ethicalConcepts:"Political violence, moral restraint, and whether the ends justify the means."
 },{
-  theme:"Frantz Fanon · Colonial violence",
-  question:"An oppressed population has experienced generations of colonial violence. Should its violent resistance be judged differently from the violence of its oppressors?",
-  options:["No. Violence should be rejected regardless of who commits it.","Historical oppression must be considered, but nonviolent resistance should remain the priority.","Oppression may provide a just cause for resistance, but resistance must remain subject to moral restrictions.","Yes. Revolutionary violence must be understood within the existing system of colonial violence and oppression."],
-  reading:"Gabriel Mares, Frantz Fanon (1925–1961).",
-  quote:"Violence is ever-present in the colonial situation.",
-  attribution:"Gabriel Mares, discussing Fanon",
-  measures:"Structural violence, decolonization, revolutionary resistance, and liberation."
+  questionTopic:"Frantz Fanon · Colonial violence",
+  questionText:"An oppressed population has experienced generations of colonial violence. Should its violent resistance be judged differently from the violence of its oppressors?",
+  answerOptions:["No. Violence should be rejected regardless of who commits it.","Historical oppression must be considered, but nonviolent resistance should remain the priority.","Oppression may provide a just cause for resistance, but resistance must remain subject to moral restrictions.","Yes. Revolutionary violence must be understood within the existing system of colonial violence and oppression."],
+  courseReadingReference:"Gabriel Mares, Frantz Fanon (1925–1961).",
+  quotationText:"Violence is ever-present in the colonial situation.",
+  quotationAttribution:"Gabriel Mares, discussing Fanon",
+  ethicalConcepts:"Structural violence, decolonization, revolutionary resistance, and liberation."
 },{
-  theme:"Shannon French · Warrior ethics",
-  question:"What fundamentally distinguishes a warrior from a murderer?",
-  options:["There is no fundamental moral distinction when both intentionally take human lives.","The warrior's intention to protect others rather than pursue personal gain.","The warrior's adherence to a moral code that restricts when, why, and against whom violence may be used.","The warrior's legitimate authority and responsibility to defend their political community."],
-  reading:"Shannon French, The Code of the Warrior, Chapter 1.",
-  quote:"The code restrains the warrior. It sets boundaries on his behavior.",
-  measures:"Warrior ethics, moral responsibility, humanity, and the distinction between killing and murder."
+  questionTopic:"Shannon French · Warrior ethics",
+  questionText:"What fundamentally distinguishes a warrior from a murderer?",
+  answerOptions:["There is no fundamental moral distinction when both intentionally take human lives.","The warrior's intention to protect others rather than pursue personal gain.","The warrior's adherence to a moral code that restricts when, why, and against whom violence may be used.","The warrior's legitimate authority and responsibility to defend their political community."],
+  courseReadingReference:"Shannon French, The Code of the Warrior, Chapter 1.",
+  quotationText:"The code restrains the warrior. It sets boundaries on his behavior.",
+  ethicalConcepts:"Warrior ethics, moral responsibility, humanity, and the distinction between killing and murder."
 }];
 
-// 2. The four possible philosophical profiles.
-const profiles = [
-  {name:"Absolute Pacifist", title:"The Principled Peacemaker", description:"Your responses emphasize a commitment to nonviolence and a refusal to treat war as a morally acceptable means of achieving political goals.", reading:"Camus; the absolute pacifist position discussed in Shades of Green.", challenge:"If peaceful resistance cannot prevent mass atrocities, how should nonviolent commitments be reconciled with a responsibility to protect?"},
-  {name:"Engaged Pacifist", title:"The Reluctant Protector", description:"You prioritize peace, conflict prevention, and human rights, while recognizing that exceptionally limited force might be necessary to protect people from catastrophic harm.", reading:"Brunstetter and Brunstetter, Shades of Green.", challenge:"Once force becomes possible, what distinguishes your high threshold for intervention from just war theory?"},
-  {name:"Just War Thinker", title:"The Moral Strategist", description:"You view war as potentially defensible when its cause and conduct meet demanding moral standards. A just purpose does not excuse unjust methods.", reading:"Michael Walzer, Just and Unjust Wars, Chapters 1–4 and 9.", challenge:"What should happen when observing moral restrictions makes a just defensive war more difficult?"},
-  {name:"Political Realist", title:"The Strategic Pragmatist", description:"You emphasize national security, sovereignty, strategic consequences, and the political responsibilities of governments. This need not imply rejecting every moral restriction.", reading:"The realist argument and Walzer's critique, Chapter 1.", challenge:"What limits should prevent claims of strategic necessity from becoming excuses for aggression?"}
+//four possible philosophical profiles.
+const philosophicalProfileList = [
+  {displayName:"Absolute Pacifist", explanation:"Your responses emphasize a commitment to nonviolence and a refusal to treat war as a morally acceptable means of achieving political goals.", courseReadingReference:"Camus; the absolute pacifist position discussed in Shades of Green.", reflectionQuestion:"If peaceful resistance cannot prevent mass atrocities, how should nonviolent commitments be reconciled with a responsibility to protect?"},
+  {displayName:"Engaged Pacifist", explanation:"You prioritize peace, conflict prevention, and human rights, while recognizing that exceptionally limited force might be necessary to protect people from catastrophic harm.", courseReadingReference:"Brunstetter and Brunstetter, Shades of Green.", reflectionQuestion:"Once force becomes possible, what distinguishes your high threshold for intervention from just war theory?"},
+  {displayName:"Just War Thinker", explanation:"You view war as potentially defensible when its cause and conduct meet demanding moral standards. A just purpose does not excuse unjust methods.", courseReadingReference:"Michael Walzer, Just and Unjust Wars, Chapters 1–4 and 9.", reflectionQuestion:"What should happen when observing moral restrictions makes a just defensive war more difficult?"},
+  {displayName:"Political Realist", explanation:"You emphasize national security, sovereignty, strategic consequences, and the political responsibilities of governments. This need not imply rejecting every moral restriction.", courseReadingReference:"The realist argument and Walzer's critique, Chapter 1.", reflectionQuestion:"What limits should prevent claims of strategic necessity from becoming excuses for aggression?"}
 ];
 
-// 3. Additional ethical insights, based on individual answers.
-const lenses = {
+//Additional ethical insights, based on individual answers.
+const ethicalPerspectiveDescriptionsByQuestion = {
   5:["Civilian protection|Your answer closely reflects Walzer's insistence that reasonable additional risk must be accepted to protect civilians.","Conditional civilian protection|You weigh the value of civilian protection against the degree of military risk.","Soldier protection|You emphasize commanders' obligations to their own soldiers. Compare this with Walzer's requirement of due care."],
   7:["Moral restraint|Your answer resonates with Camus's refusal to excuse the deliberate murder of innocents for a political future.","Reluctant acceptance of violence|You recognize that violence may be necessary, without treating it as morally costless.","Conditional violence|You place moral conditions on both the purposes and means of violence.","Outcome-oriented reasoning|You place greater weight on the political result. Camus challenges the danger of allowing future ideals to excuse present violence."],
   8:["Nonviolent resistance|You oppose violent methods despite the colonial context.","Contextual nonviolence|You acknowledge historical oppression while prioritizing nonviolent methods.","Just resistance with limits|You recognize oppression as a possible just cause while insisting on constraints on conduct.","Anti-colonial liberation|Your answer resonates with Fanon's emphasis on colonial violence as the context for revolutionary resistance. His work also addresses the trauma of violence."],
@@ -503,361 +485,353 @@ const lenses = {
 };
 
 
-// 2. Author scoring: [question index, answer index, points]. Indexes start at zero.
-const authorMatches = [
- {name:"Albert Camus", points:[[0,0,1],[1,0,1],[2,0,1],[3,0,1],[4,0,1],[7,0,4],[7,1,1]], description:"Your answers resonate with Camus’s emphasis on persuasion and his refusal to justify the deliberate murder of innocent people in pursuit of political ideals."},
- {name:"Daniel and Scott Brunstetter", points:[[0,1,1],[1,1,3],[2,1,1],[3,1,2],[4,1,1],[6,1,1]], description:"You share the engaged pacifist emphasis on conflict prevention and nonviolence, while recognizing that limited force can be necessary to protect human rights."},
- {name:"Michael Walzer", points:[[0,2,1],[1,2,1],[2,2,1],[3,2,1],[4,2,1],[5,0,4],[5,1,1],[6,2,1]], description:"Your answers align with Walzer’s concern for moral limits on war, the right of communities to defend themselves, and the protection of innocent civilians."},
- {name:"Daniel Brunstetter and Megan Braun", points:[[3,1,1],[3,2,1],[5,0,1],[6,1,4],[6,2,4]], description:"You share their critical approach to drone warfare: technology can alter the risks of force, but it does not eliminate the need for moral scrutiny."},
- {name:"Frantz Fanon", points:[[8,1,1],[8,2,2],[8,3,6]], description:"Your answer recognizes colonial oppression as an existing system of violence and emphasizes the importance of that context when judging revolutionary resistance."},
- {name:"Shannon French", points:[[5,0,1],[9,1,1],[9,2,6]], description:"Your answers resonate with French’s emphasis on a warrior’s moral code and the boundaries that distinguish honorable military conduct from murder."},
- {name:"Martin Luther", points:[[2,1,1],[2,2,3],[9,1,3],[9,3,2]], description:"Your answers emphasize defensive force, the responsibility to protect others, and the role of legitimate political authority—key themes in the assigned reading on Luther."}
+// Author scoring
+const authorMatchingRules = [
+ {displayName:"Albert Camus", matchingPoints:[[0,0,1],[1,0,1],[2,0,1],[3,0,1],[4,0,1],[7,0,4],[7,1,1]], explanation:"Your answers resonate with Camus’s emphasis on persuasion and his refusal to justify the deliberate murder of innocent people in pursuit of political ideals."},
+ {displayName:"Daniel and Scott Brunstetter", matchingPoints:[[0,1,1],[1,1,3],[2,1,1],[3,1,2],[4,1,1],[6,1,1]], explanation:"You share the engaged pacifist emphasis on conflict prevention and nonviolence, while recognizing that limited force can be necessary to protect human rights."},
+ {displayName:"Michael Walzer", matchingPoints:[[0,2,1],[1,2,1],[2,2,1],[3,2,1],[4,2,1],[5,0,4],[5,1,1],[6,2,1]], explanation:"Your answers align with Walzer’s concern for moral limits on war, the right of communities to defend themselves, and the protection of innocent civilians."},
+ {displayName:"Daniel Brunstetter and Megan Braun", matchingPoints:[[3,1,1],[3,2,1],[5,0,1],[6,1,4],[6,2,4]], explanation:"You share their critical approach to drone warfare: technology can alter the risks of force, but it does not eliminate the need for moral scrutiny."},
+ {displayName:"Frantz Fanon", matchingPoints:[[8,1,1],[8,2,2],[8,3,6]], explanation:"Your answer recognizes colonial oppression as an existing system of violence and emphasizes the importance of that context when judging revolutionary resistance."},
+ {displayName:"Shannon French", matchingPoints:[[5,0,1],[9,1,1],[9,2,6]], explanation:"Your answers resonate with French’s emphasis on a warrior’s moral code and the boundaries that distinguish honorable military conduct from murder."},
+ {displayName:"Martin Luther", matchingPoints:[[2,1,1],[2,2,3],[9,1,3],[9,3,2]], explanation:"Your answers emphasize defensive force, the responsibility to protect others, and the role of legitimate political authority"}
 ];
 
 
-// 3. Store the current question and the user's answers.
-let currentQuestion = 0;
-let answers = [];
-const app = document.getElementById("app");
+// Store  current question and answers.
+let currentQuestionIndex = 0;
+let selectedAnswerIndexes = [];
+const websiteContentContainer = document.getElementById("website-content");
 
-// 4. Display the home page.
-function showHome() {
-  app.innerHTML = `
-    <section class="hero">
+//Display home page
+function displayHomePage() {
+  websiteContentContainer.innerHTML = `
+    <section class="home-page-card">
       <h1>The Morality of War</h1>
-      <p class="lead">What do your beliefs about war say about you?
-        Take the quiz to discover your philosophical perspective.</p>
-      <div class="tags">
-        <span class="tag">10 questions</span>
-        <span class="tag">4 possible profiles</span>
-        <span class="tag">Find your author match</span>
-      </div>
-      <button class="btn" onclick="startQuiz()">Take the quiz</button>
+      <p class="home-page-introduction">discover your philosophical perspective!</p>
+      <button class="round-action-button" onclick="startQuiz()">start!</button>
     </section>
   `;
 }
 
 function startQuiz() {
-  currentQuestion = 0;
-  showQuestion();
+  currentQuestionIndex = 0;
+  displayCurrentQuestion();
 }
 
-// 5. Display one question, its answers, and the progress bar.
-function showQuestion() {
-  const question = questions[currentQuestion];
+// 5. one question and progress bar 
+function displayCurrentQuestion() {
+  const currentQuestionData = quizQuestionList[currentQuestionIndex];
 
-  let answerCount = 0;
-  for (let i = 0; i < questions.length; i++) {
-    if (answers[i] !== undefined) {
-      answerCount++;
+  let answeredQuestionCount = 0;
+  for (let listIndex = 0; listIndex < quizQuestionList.length; listIndex++) {
+    if (selectedAnswerIndexes[listIndex] !== undefined) {
+      answeredQuestionCount++;
     }
   }
 
-  let percentComplete = answerCount / questions.length * 100;
+  let quizCompletionPercentage = answeredQuestionCount / quizQuestionList.length * 100;
 
-  app.innerHTML = `
-    <div class="progress-meta">
-      <span>Question ${currentQuestion + 1} of ${questions.length}</span>
-      <span>${answerCount} answered</span>
+  websiteContentContainer.innerHTML = `
+    <div class="question-progress-summary">
+      <span>Question ${currentQuestionIndex + 1} of ${quizQuestionList.length}</span>
     </div>
-    <div class="track" role="progressbar" aria-label="Questions answered"
-      aria-valuemin="0" aria-valuemax="10" aria-valuenow="${answerCount}">
-      <div class="fill" style="width: ${percentComplete}%"></div>
+    <div class="question-progress-bar-background" role="progressbar" aria-label="Questions answered"
+      aria-valuemin="0" aria-valuemax="10" aria-valuenow="${answeredQuestionCount}">
+      <div class="question-progress-bar-fill" style="width: ${quizCompletionPercentage}%"></div>
     </div>
-    <section class="panel">
-      <h2 id="question"></h2>
-      <div class="options" id="options" role="group" aria-labelledby="question"></div>
-      <div id="courseReading"></div>
-      <div class="actions">
-        <button class="btn secondary" onclick="previousQuestion()">← Previous</button>
-        <button class="btn" id="nextButton" onclick="nextQuestion()">Next question →</button>
+    <section class="quiz-content-card">
+      <h2 id="current-question-heading"></h2>
+      <div class="answer-option-list" id="answer-options-container" role="group" aria-labelledby="current-question-heading"></div>
+      <div id="course-reading-container"></div>
+      <div class="navigation-button-row">
+        <button class="round-action-button secondary-action-button" onclick="goToPreviousQuestion()">← Previous</button>
+        <button class="round-action-button" id="next-question-button" onclick="goToNextQuestion()">Next question →</button>
       </div>
     </section>
   `;
 
-  document.getElementById("question").textContent = question.question;
-  const options = document.getElementById("options");
-  const letters = ["A", "B", "C", "D"];
+  document.getElementById("current-question-heading").textContent = currentQuestionData.questionText;
+  const answerOptionsContainer = document.getElementById("answer-options-container");
+  const answerOptionLetters = ["A", "B", "C", "D"];
 
-  for (let i = 0; i < question.options.length; i++) {
-    const button = document.createElement("button");
-    button.className = "choice";
-    button.setAttribute("aria-pressed", "false");
+  for (let listIndex = 0; listIndex < currentQuestionData.answerOptions.length; listIndex++) {
+    const answerOptionButton = document.createElement("button");
+    answerOptionButton.className = "answer-option-button";
+    answerOptionButton.setAttribute("aria-pressed", "false");
 
-    if (answers[currentQuestion] === i) {
-      button.className = "choice selected";
-      button.setAttribute("aria-pressed", "true");
+    if (selectedAnswerIndexes[currentQuestionIndex] === listIndex) {
+      answerOptionButton.className = "answer-option-button selected-answer-option";
+      answerOptionButton.setAttribute("aria-pressed", "true");
     }
 
-    const letter = document.createElement("span");
-    letter.className = "letter";
-    letter.textContent = letters[i];
+    const answerLetterElement = document.createElement("span");
+    answerLetterElement.className = "answer-option-letter";
+    answerLetterElement.textContent = answerOptionLetters[listIndex];
 
-    const answerText = document.createElement("span");
-    answerText.textContent = question.options[i];
+    const answerTextElement = document.createElement("span");
+    answerTextElement.textContent = currentQuestionData.answerOptions[listIndex];
 
-    button.appendChild(letter);
-    button.appendChild(answerText);
-    button.onclick = function() {
-      selectAnswer(i);
+    answerOptionButton.appendChild(answerLetterElement);
+    answerOptionButton.appendChild(answerTextElement);
+    answerOptionButton.onclick = function() {
+      saveSelectedAnswer(listIndex);
     };
-    options.appendChild(button);
+    answerOptionsContainer.appendChild(answerOptionButton);
   }
 
-  const nextButton = document.getElementById("nextButton");
-  nextButton.disabled = answers[currentQuestion] === undefined;
+  const nextQuestionButton = document.getElementById("next-question-button");
+  nextQuestionButton.disabled = selectedAnswerIndexes[currentQuestionIndex] === undefined;
 
-  if (currentQuestion === questions.length - 1) {
-    nextButton.textContent = "View my results →";
+  if (currentQuestionIndex === quizQuestionList.length - 1) {
+    nextQuestionButton.textContent = "View my results →";
   }
 
-  if (answers[currentQuestion] !== undefined) {
-    showCourseReading(question);
+  if (selectedAnswerIndexes[currentQuestionIndex] !== undefined) {
+    displayRelatedCourseReading(currentQuestionData);
   }
 }
 
-// 6. Save the chosen answer and reveal the related reading.
-function selectAnswer(answerNumber) {
-  answers[currentQuestion] = answerNumber;
-  showQuestion();
-  document.getElementById("options").children[answerNumber].focus();
+// 6. Save chosen answer and reveal the related readings
+function saveSelectedAnswer(selectedAnswerIndex) {
+  selectedAnswerIndexes[currentQuestionIndex] = selectedAnswerIndex;
+  displayCurrentQuestion();
+  document.getElementById("answer-options-container").children[selectedAnswerIndex].focus();
 }
 
-function showCourseReading(question) {
-  const area = document.getElementById("courseReading");
-  area.className = "source";
-  area.innerHTML = '<div class="eyebrow">From the course readings</div>';
-  addParagraph(area, "Reading: " + question.reading);
+function displayRelatedCourseReading(currentQuestionData) {
+  const courseReadingContainer = document.getElementById("course-reading-container");
+  courseReadingContainer.className = "course-reading-box";
+  courseReadingContainer.innerHTML = '<div class="course-reading-label">From the course readings</div>';
+  addTextParagraph(courseReadingContainer, "Reading: " + currentQuestionData.courseReadingReference);
 
-  if (question.quote) {
-    const quote = document.createElement("blockquote");
-    quote.textContent = "“" + question.quote + "”";
-    if (question.attribution) {
-      quote.textContent += " — " + question.attribution;
+  if (currentQuestionData.quotationText) {
+    const quotationText = document.createElement("blockquote");
+    quotationText.textContent = "“" + currentQuestionData.quotationText + "”";
+    if (currentQuestionData.quotationAttribution) {
+      quotationText.textContent += " — " + currentQuestionData.quotationAttribution;
     }
-    area.appendChild(quote);
+    courseReadingContainer.appendChild(quotationText);
   }
 
-  addParagraph(area, "Measures: " + question.measures);
 }
 
-function addParagraph(parent, value) {
-  const paragraph = document.createElement("p");
-  paragraph.textContent = value;
-  parent.appendChild(paragraph);
+function addTextParagraph(parentElement, paragraphText) {
+  const paragraphElement = document.createElement("p");
+  paragraphElement.textContent = paragraphText;
+  parentElement.appendChild(paragraphElement);
 }
 
-// 7. Move forward or backward.
-function nextQuestion() {
-  if (answers[currentQuestion] === undefined) {
+// Move forward or backward
+function goToNextQuestion() {
+  if (selectedAnswerIndexes[currentQuestionIndex] === undefined) {
     return;
   }
 
-  currentQuestion++;
-  if (currentQuestion === questions.length) {
-    showResults();
+  currentQuestionIndex++;
+  if (currentQuestionIndex === quizQuestionList.length) {
+    displayQuizResults();
   } else {
-    showQuestion();
+    displayCurrentQuestion();
   }
 }
 
-function previousQuestion() {
-  if (currentQuestion === 0) {
-    showHome();
+function goToPreviousQuestion() {
+  if (currentQuestionIndex === 0) {
+    displayHomePage();
   } else {
-    currentQuestion--;
-    showQuestion();
+    currentQuestionIndex--;
+    displayCurrentQuestion();
   }
 }
 
-// 8. Calculate the philosophical scores.
-// Only questions 1–5 and 7 contribute to these four scores.
-function calculateScores() {
-  let scores = [0, 0, 0, 0];
-  let total = 0;
+// Calculate the philosophical scores.
+//  questions 1–5 and 7 contribute to scores.
+function calculatePhilosophicalScores() {
+  let philosophyScores = [0, 0, 0, 0];
+  let totalScoredAnswers = 0;
 
-  for (let i = 0; i < questions.length; i++) {
-    if (questions[i].primary === true && answers[i] !== undefined) {
-      const answerNumber = answers[i];
-      scores[answerNumber]++;
-      total++;
+  for (let listIndex = 0; listIndex < quizQuestionList.length; listIndex++) {
+    if (quizQuestionList[listIndex].countsTowardPhilosophyScore === true && selectedAnswerIndexes[listIndex] !== undefined) {
+      const selectedAnswerIndex = selectedAnswerIndexes[listIndex];
+      philosophyScores[selectedAnswerIndex]++;
+      totalScoredAnswers++;
     }
   }
 
-  return { scores: scores, total: total };
+  return { philosophyScores: philosophyScores, totalScoredAnswers: totalScoredAnswers };
 }
 
-// 9. Find the author or authors with the highest weighted score.
-function findAuthors() {
-  let highestScore = 0;
-  let bestAuthors = [];
+// Find the author or authors with the highest weighted score.
+function findClosestAuthors() {
+  let highestMatchingScore = 0;
+  let highestScoringAuthors = [];
 
-  for (let i = 0; i < authorMatches.length; i++) {
-    const author = authorMatches[i];
-    let score = 0;
+  for (let listIndex = 0; listIndex < authorMatchingRules.length; listIndex++) {
+    const authorMatchingData = authorMatchingRules[listIndex];
+    let authorScore = 0;
 
-    for (let j = 0; j < author.points.length; j++) {
-      const rule = author.points[j];
-      const questionNumber = rule[0];
-      const answerNumber = rule[1];
-      const points = rule[2];
+    for (let ruleIndex = 0; ruleIndex < authorMatchingData.matchingPoints.length; ruleIndex++) {
+      const authorScoringRule = authorMatchingData.matchingPoints[ruleIndex];
+      const questionIndex = authorScoringRule[0];
+      const selectedAnswerIndex = authorScoringRule[1];
+      const matchingPoints = authorScoringRule[2];
 
-      if (answers[questionNumber] === answerNumber) {
-        score += points;
+      if (selectedAnswerIndexes[questionIndex] === selectedAnswerIndex) {
+        authorScore += matchingPoints;
       }
     }
 
-    if (score > highestScore) {
-      highestScore = score;
-      bestAuthors = [author];
-    } else if (score === highestScore && score > 0) {
-      bestAuthors.push(author);
+    if (authorScore > highestMatchingScore) {
+      highestMatchingScore = authorScore;
+      highestScoringAuthors = [authorMatchingData];
+    } else if (authorScore === highestMatchingScore && authorScore > 0) {
+      highestScoringAuthors.push(authorMatchingData);
     }
   }
 
-  return bestAuthors;
+  return highestScoringAuthors;
 }
 
-// 10. Display the results, percentages, authors, and ethical perspectives.
-function showResults() {
-  const result = calculateScores();
-  const scores = result.scores;
-  const total = result.total;
-  let highestScore = Math.max(scores[0], scores[1], scores[2], scores[3]);
-  let bestProfiles = [];
+// Display the results, percentages, authors, and ethical perspectives.
+function displayQuizResults() {
+  const philosophyScoreResult = calculatePhilosophicalScores();
+  const philosophyScores = philosophyScoreResult.philosophyScores;
+  const totalScoredAnswers = philosophyScoreResult.totalScoredAnswers;
+  let highestMatchingScore = Math.max(philosophyScores[0], philosophyScores[1], philosophyScores[2], philosophyScores[3]);
+  let highestScoringProfiles = [];
 
-  for (let i = 0; i < scores.length; i++) {
-    if (scores[i] === highestScore) {
-      bestProfiles.push(profiles[i]);
+  for (let listIndex = 0; listIndex < philosophyScores.length; listIndex++) {
+    if (philosophyScores[listIndex] === highestMatchingScore) {
+      highestScoringProfiles.push(philosophicalProfileList[listIndex]);
     }
   }
 
-  app.innerHTML = `
-    <section class="panel">
-      <div class="result-head">
-        <span class="badge" id="resultBadge"></span>
-        <h2 id="resultTitle"></h2>
-        <div id="profileDescriptions"></div>
+  websiteContentContainer.innerHTML = `
+    <section class="quiz-content-card">
+      <div class="results-summary-header">
+        <span class="philosophy-result-label" id="philosophy-result-label"></span>
+        <h2 id="philosophy-result-title"></h2>
+        <div id="philosophy-descriptions-container"></div>
       </div>
       <h3>Your philosophical breakdown</h3>
-      <div id="scoreRows"></div>
-      <section class="section">
-        <h3 id="authorHeading">Which author are you most like?</h3>
-        <div id="authorCards"></div>
+      <div id="philosophy-score-rows-container"></div>
+      <section class="results-detail-section">
+        <h3 id="author-match-heading">Which author are you most like?</h3>
+        <div id="author-match-cards-container"></div>
       </section>
-      <section class="section">
+      <section class="results-detail-section">
         <h3>Your ethical perspectives</h3>
-        <div id="ethicalPerspectives"></div>
+        <div id="ethical-perspectives-container"></div>
       </section>
-      <div class="actions result-actions">
-        <button class="btn" onclick="restartQuiz()">Take the quiz again</button>
+      <div class="navigation-button-row results-navigation-button-row">
+        <button class="round-action-button" onclick="restartQuiz()">Take the quiz again</button>
       </div>
     </section>
   `;
 
-  if (bestProfiles.length === 1) {
-    document.getElementById("resultBadge").textContent = bestProfiles[0].name;
-    document.getElementById("resultTitle").textContent = bestProfiles[0].title;
+  if (highestScoringProfiles.length === 1) {
+    document.getElementById("philosophy-result-label").style.display = "none";
+    document.getElementById("philosophy-result-title").textContent = highestScoringProfiles[0].displayName;
   } else {
-    document.getElementById("resultBadge").textContent = "Mixed philosophical alignment";
-    let title = "";
-    for (let i = 0; i < bestProfiles.length; i++) {
-      if (i > 0) {
-        title += " / ";
+    document.getElementById("philosophy-result-label").textContent = "Mixed philosophical alignment";
+    let resultTitleText = "";
+    for (let listIndex = 0; listIndex < highestScoringProfiles.length; listIndex++) {
+      if (listIndex > 0) {
+        resultTitleText += " / ";
       }
-      title += bestProfiles[i].name;
+      resultTitleText += highestScoringProfiles[listIndex].displayName;
     }
-    document.getElementById("resultTitle").textContent = title;
+    document.getElementById("philosophy-result-title").textContent = resultTitleText;
   }
 
-  for (let i = 0; i < bestProfiles.length; i++) {
-    addParagraph(document.getElementById("profileDescriptions"), bestProfiles[i].description);
+  for (let listIndex = 0; listIndex < highestScoringProfiles.length; listIndex++) {
+    addTextParagraph(document.getElementById("philosophy-descriptions-container"), highestScoringProfiles[listIndex].explanation);
   }
 
-  // Show the four philosophies from highest to lowest score.
-  let displayed = [false, false, false, false];
+  // Show four philosophies from highest to lowest score.
+  let alreadyDisplayedProfiles = [false, false, false, false];
 
-  for (let row = 0; row < profiles.length; row++) {
-    let bestIndex = -1;
+  for (let scoreRowIndex = 0; scoreRowIndex < philosophicalProfileList.length; scoreRowIndex++) {
+    let highestRemainingProfileIndex = -1;
 
-    for (let i = 0; i < scores.length; i++) {
-      if (!displayed[i]) {
-        if (bestIndex === -1 || scores[i] > scores[bestIndex]) {
-          bestIndex = i;
+    for (let listIndex = 0; listIndex < philosophyScores.length; listIndex++) {
+      if (!alreadyDisplayedProfiles[listIndex]) {
+        if (highestRemainingProfileIndex === -1 || philosophyScores[listIndex] > philosophyScores[highestRemainingProfileIndex]) {
+          highestRemainingProfileIndex = listIndex;
         }
       }
     }
 
-    displayed[bestIndex] = true;
-    const percent = Math.round(scores[bestIndex] / total * 100);
-    const barWidth = scores[bestIndex] / total * 100;
-    const scoreRow = document.createElement("div");
-    scoreRow.className = "score-row";
-    scoreRow.innerHTML = `
-      <div class="score-label">
-        <span>${profiles[bestIndex].name}</span>
-        <span>${percent}%</span>
+    alreadyDisplayedProfiles[highestRemainingProfileIndex] = true;
+    const roundedScorePercentage = Math.round(philosophyScores[highestRemainingProfileIndex] / totalScoredAnswers * 100);
+    const exactScorePercentage = philosophyScores[highestRemainingProfileIndex] / totalScoredAnswers * 100;
+    const philosophyScoreRow = document.createElement("div");
+    philosophyScoreRow.className = "philosophy-score-row";
+    philosophyScoreRow.innerHTML = `
+      <div class="philosophy-score-label">
+        <span>${philosophicalProfileList[highestRemainingProfileIndex].displayName}</span>
+        <span>${roundedScorePercentage}%</span>
       </div>
-      <div class="score-track">
-        <div class="score-fill" style="width:${barWidth}%"></div>
+      <div class="philosophy-score-bar-background">
+        <div class="philosophy-score-bar-fill" style="width:${exactScorePercentage}%"></div>
       </div>
     `;
-    document.getElementById("scoreRows").appendChild(scoreRow);
+    document.getElementById("philosophy-score-rows-container").appendChild(philosophyScoreRow);
   }
 
-  const matchedAuthors = findAuthors();
-  const authorCards = document.getElementById("authorCards");
+  const closestMatchingAuthors = findClosestAuthors();
+  const authorMatchCardsContainer = document.getElementById("author-match-cards-container");
 
-  if (matchedAuthors.length > 1) {
-    document.getElementById("authorHeading").textContent = "Your closest author matches";
+  if (closestMatchingAuthors.length > 1) {
+    document.getElementById("author-match-heading").textContent = "Your closest author matches";
   }
 
-  if (matchedAuthors.length === 0) {
-    addCard(authorCards, "author-card", "No close match",
+  if (closestMatchingAuthors.length === 0) {
+    createResultCard(authorMatchCardsContainer, "author-match-card", "No close match",
       "Your responses emphasize strategic necessity more than the specific arguments represented by the assigned authors.");
   } else {
-    for (let i = 0; i < matchedAuthors.length; i++) {
-      addCard(authorCards, "author-card", matchedAuthors[i].name,
-        matchedAuthors[i].description);
+    for (let listIndex = 0; listIndex < closestMatchingAuthors.length; listIndex++) {
+      createResultCard(authorMatchCardsContainer, "author-match-card", closestMatchingAuthors[listIndex].displayName,
+        closestMatchingAuthors[listIndex].explanation);
     }
   }
 
-  // These four questions produce individual perspectives rather than points.
-  const ethicalQuestions = [5, 7, 8, 9];
-  const ethicalArea = document.getElementById("ethicalPerspectives");
+  // four questions to produce individual perspectives \
+  const ethicalQuestionIndexes = [5, 7, 8, 9];
+  const ethicalPerspectivesContainer = document.getElementById("ethical-perspectives-container");
 
-  for (let i = 0; i < ethicalQuestions.length; i++) {
-    const questionNumber = ethicalQuestions[i];
-    const answerNumber = answers[questionNumber];
-    const insight = lenses[questionNumber][answerNumber].split("|");
-    const card = addCard(ethicalArea, "insight", insight[0], insight[1]);
+  for (let listIndex = 0; listIndex < ethicalQuestionIndexes.length; listIndex++) {
+    const questionIndex = ethicalQuestionIndexes[listIndex];
+    const selectedAnswerIndex = selectedAnswerIndexes[questionIndex];
+    const ethicalPerspectiveParts = ethicalPerspectiveDescriptionsByQuestion[questionIndex][selectedAnswerIndex].split("|");
+    const resultCard = createResultCard(ethicalPerspectivesContainer, "ethical-perspective-card", ethicalPerspectiveParts[0], ethicalPerspectiveParts[1]);
 
-    const reading = document.createElement("span");
-    reading.className = "small";
-    reading.textContent = questions[questionNumber].reading;
-    card.appendChild(reading);
+    const courseReadingReference = document.createElement("span");
+    courseReadingReference.className = "small-reading-text";
+    courseReadingReference.textContent = quizQuestionList[questionIndex].courseReadingReference;
+    resultCard.appendChild(courseReadingReference);
   }
 }
 
-function addCard(parent, className, title, description) {
-  const card = document.createElement("div");
-  card.className = className;
-  const heading = document.createElement("strong");
-  heading.textContent = title;
-  card.appendChild(heading);
-  addParagraph(card, description);
-  parent.appendChild(card);
-  return card;
+function createResultCard(parentElement, cssClassName, resultTitleText, explanation) {
+  const resultCard = document.createElement("div");
+  resultCard.className = cssClassName;
+  const cardHeading = document.createElement("strong");
+  cardHeading.textContent = resultTitleText;
+  resultCard.appendChild(cardHeading);
+  addTextParagraph(resultCard, explanation);
+  parentElement.appendChild(resultCard);
+  return resultCard;
 }
 
 function restartQuiz() {
-  answers = [];
-  currentQuestion = 0;
-  showHome();
+  selectedAnswerIndexes = [];
+  currentQuestionIndex = 0;
+  displayHomePage();
 }
 
-// Start on the home page.
-showHome();
+// start on the home page
+displayHomePage();
 </script>
 </body>
 </html>
