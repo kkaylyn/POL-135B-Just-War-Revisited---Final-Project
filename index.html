@@ -399,19 +399,20 @@ p {
 <body>
 <main id="website-content"></main>
 <script>
-//suestions, philosophical profiles, additional ethical perspectives
+// Quiz questions and answers
 const quizQuestionList = [
 {
   questionTopic:"The morality of war",
   questionText:"Under what circumstances, if any, is war morally justified?",
-  answerOptions:["War is never morally justified, regardless of its purpose.","War should be avoided at almost all costs but may be necessary in exceptional circumstances to protect innocent people.","War can be morally justified when its initiation and conduct satisfy established moral principles.","War can be justified when it is necessary to protect a country's security and national interests."],
-  courseReadingReference:"Brunstetter and Brunstetter, Shades of Green; Walzer, Chapter 1.",
+  answerOptions:["War is never morally justified, regardless of its purpose.","War should be avoided at almost all costs but may be necessary in exceptional circumstances to protect innocent people.","War can be morally justified when its initiation and conduct satisfy established moral principles, such as just cause, last resort, proportionality, and discrimination between combatants and noncombatants.","War can be justified when it is necessary to protect a country's security and national interests."],
+  courseReadingReference:"Brunstetter and Brunstetter, Shades of Green; Walzer, Chapter 1; Brunstetter and Braun, The Implications of Drones on the Just War Tradition, pp. 339–341.",
+  quotationText:"the principles of proportionality and discrimination", quotationAttribution:"Brunstetter and Braun, p. 339",
   ethicalConcepts:"The fundamental distinction between absolute pacifism, engaged pacifism, just war theory, and political realism.", countsTowardPhilosophyScore:true
 },{
   questionTopic:"Humanitarian intervention",
   questionText:"A government is committing mass atrocities against its own population. Should other countries intervene militarily?",
-  answerOptions:["No. Other countries should intervene exclusively through nonviolent means.","Only if peaceful alternatives cannot prevent the atrocities, and military intervention remains strictly limited.","Yes, provided the intervention satisfies the necessary moral criteria for a just war.","Intervention should depend on whether it serves national interests and contributes to regional stability."],
-  courseReadingReference:"Brunstetter and Brunstetter, Shades of Green.",
+  answerOptions:["No. Other countries should intervene exclusively through nonviolent means.","Only if peaceful alternatives cannot prevent the atrocities, and military intervention remains strictly limited.","Yes, provided the intervention satisfies the necessary moral criteria for a just war, such as just cause, right intention, legitimate authority, proportionality, last resort, and a reasonable probability of success.","Intervention should depend on whether it serves national interests and contributes to regional stability."],
+  courseReadingReference:"Brunstetter and Brunstetter, Shades of Green; Brunstetter and Braun, The Implications of Drones on the Just War Tradition, p. 341.",
   ethicalConcepts:"The conflict between two principles of the German Greens: Never again war. Never again Auschwitz.", quotationText:"Never again war. / Never again Auschwitz.",countsTowardPhilosophyScore:true
 },{
   questionTopic:"Self-defense",
@@ -468,7 +469,7 @@ const quizQuestionList = [
   ethicalConcepts:"Warrior ethics, moral responsibility, humanity, and the distinction between killing and murder."
 }];
 
-//four possible philosophical profiles.
+// The four possible results
 const philosophicalProfileList = [
   {displayName:"Absolute Pacifist", explanation:"Your responses emphasize a commitment to nonviolence and a refusal to treat war as a morally acceptable means of achieving political goals.", courseReadingReference:"Camus; the absolute pacifist position discussed in Shades of Green.", reflectionQuestion:"If peaceful resistance cannot prevent mass atrocities, how should nonviolent commitments be reconciled with a responsibility to protect?"},
   {displayName:"Engaged Pacifist", explanation:"You prioritize peace, conflict prevention, and human rights, while recognizing that exceptionally limited force might be necessary to protect people from catastrophic harm.", courseReadingReference:"Brunstetter and Brunstetter, Shades of Green.", reflectionQuestion:"Once force becomes possible, what distinguishes your high threshold for intervention from just war theory?"},
@@ -476,7 +477,7 @@ const philosophicalProfileList = [
   {displayName:"Political Realist", explanation:"You emphasize national security, sovereignty, strategic consequences, and the political responsibilities of governments. This need not imply rejecting every moral restriction.", courseReadingReference:"The realist argument and Walzer's critique, Chapter 1.", reflectionQuestion:"What limits should prevent claims of strategic necessity from becoming excuses for aggression?"}
 ];
 
-//Additional ethical insights, based on individual answers.
+// Extra results based on specific answers
 const ethicalPerspectiveDescriptionsByQuestion = {
   5:["Civilian protection|Your answer closely reflects Walzer's insistence that reasonable additional risk must be accepted to protect civilians.","Conditional civilian protection|You weigh the value of civilian protection against the degree of military risk.","Soldier protection|You emphasize commanders' obligations to their own soldiers. Compare this with Walzer's requirement of due care."],
   7:["Moral restraint|Your answer resonates with Camus's refusal to excuse the deliberate murder of innocents for a political future.","Reluctant acceptance of violence|You recognize that violence may be necessary, without treating it as morally costless.","Conditional violence|You place moral conditions on both the purposes and means of violence.","Outcome-oriented reasoning|You place greater weight on the political result. Camus challenges the danger of allowing future ideals to excuse present violence."],
@@ -485,7 +486,7 @@ const ethicalPerspectiveDescriptionsByQuestion = {
 };
 
 
-// Author scoring
+// Points for each author: question, answer, points (counting starts at 0)
 const authorMatchingRules = [
  {displayName:"Albert Camus", matchingPoints:[[0,0,1],[1,0,1],[2,0,1],[3,0,1],[4,0,1],[7,0,4],[7,1,1]], explanation:"Your answers resonate with Camus’s emphasis on persuasion and his refusal to justify the deliberate murder of innocent people in pursuit of political ideals."},
  {displayName:"Daniel and Scott Brunstetter", matchingPoints:[[0,1,1],[1,1,3],[2,1,1],[3,1,2],[4,1,1],[6,1,1]], explanation:"You share the engaged pacifist emphasis on conflict prevention and nonviolence, while recognizing that limited force can be necessary to protect human rights."},
@@ -497,12 +498,12 @@ const authorMatchingRules = [
 ];
 
 
-// Store  current question and answers.
+// Keep track of the user's answers and current question
 let currentQuestionIndex = 0;
 let selectedAnswerIndexes = [];
 const websiteContentContainer = document.getElementById("website-content");
 
-//Display home page
+// Show the home page
 function displayHomePage() {
   websiteContentContainer.innerHTML = `
     <section class="home-page-card">
@@ -518,7 +519,7 @@ function startQuiz() {
   displayCurrentQuestion();
 }
 
-// 5. one question and progress bar 
+// Show the current question and progress bar
 function displayCurrentQuestion() {
   const currentQuestionData = quizQuestionList[currentQuestionIndex];
 
@@ -591,7 +592,7 @@ function displayCurrentQuestion() {
   }
 }
 
-// 6. Save chosen answer and reveal the related readings
+// Save the answer and show the reading
 function saveSelectedAnswer(selectedAnswerIndex) {
   selectedAnswerIndexes[currentQuestionIndex] = selectedAnswerIndex;
   displayCurrentQuestion();
@@ -621,7 +622,7 @@ function addTextParagraph(parentElement, paragraphText) {
   parentElement.appendChild(paragraphElement);
 }
 
-// Move forward or backward
+// Go to the next or previous question
 function goToNextQuestion() {
   if (selectedAnswerIndexes[currentQuestionIndex] === undefined) {
     return;
@@ -644,8 +645,8 @@ function goToPreviousQuestion() {
   }
 }
 
-// Calculate the philosophical scores.
-//  questions 1–5 and 7 contribute to scores.
+// Count the points for each philosophy
+// Only questions 1–5 and 7 count toward the philosophy score
 function calculatePhilosophicalScores() {
   let philosophyScores = [0, 0, 0, 0];
   let totalScoredAnswers = 0;
@@ -661,7 +662,7 @@ function calculatePhilosophicalScores() {
   return { philosophyScores: philosophyScores, totalScoredAnswers: totalScoredAnswers };
 }
 
-// Find the author or authors with the highest weighted score.
+// Find which authors the user agrees with most
 function findClosestAuthors() {
   let highestMatchingScore = 0;
   let highestScoringAuthors = [];
@@ -692,7 +693,7 @@ function findClosestAuthors() {
   return highestScoringAuthors;
 }
 
-// Display the results, percentages, authors, and ethical perspectives.
+// Show the quiz results
 function displayQuizResults() {
   const philosophyScoreResult = calculatePhilosophicalScores();
   const philosophyScores = philosophyScoreResult.philosophyScores;
@@ -748,7 +749,7 @@ function displayQuizResults() {
     addTextParagraph(document.getElementById("philosophy-descriptions-container"), highestScoringProfiles[listIndex].explanation);
   }
 
-  // Show four philosophies from highest to lowest score.
+  // List the philosophies from highest to lowest score
   let alreadyDisplayedProfiles = [false, false, false, false];
 
   for (let scoreRowIndex = 0; scoreRowIndex < philosophicalProfileList.length; scoreRowIndex++) {
@@ -796,7 +797,7 @@ function displayQuizResults() {
     }
   }
 
-  // four questions to produce individual perspectives \
+  // Show separate results for questions 6, 8, 9, and 10
   const ethicalQuestionIndexes = [5, 7, 8, 9];
   const ethicalPerspectivesContainer = document.getElementById("ethical-perspectives-container");
 
@@ -830,7 +831,7 @@ function restartQuiz() {
   displayHomePage();
 }
 
-// start on the home page
+// Start on the home page
 displayHomePage();
 </script>
 </body>
